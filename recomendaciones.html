@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECOMENDACIONES</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background-image:url("img/fondo.jpeg.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+color:white;
+text-align:center;
+}
+
+.navbar{
+background:#222;
+}
+
+.navbar-brand{
+color:white !important;
+font-weight:bold;
+font-size:28px;
+}
+
+.nav-link{
+color:white !important;
+font-weight:bold;
+font-size:18px;
+margin-left:15px;
+}
+
+.nav-link:hover{
+color:#FFD700 !important;
+}
+
+.contenedor-productos{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.tarjeta{
+width:260px;
+padding:15px;
+background:rgba(0,0,0,.65);
+border-radius:15px;
+box-shadow: 0 0 10px rgba(0,0,0,.5);
+text-align: left;
+}
+
+.tarjeta img{
+width:100%;
+height:300px;
+border-radius:10px;
+object-fit:cover;
+margin-bottom: 10px;
+}
+
+.tarjeta h3{
+font-size: 18px;
+font-weight: bold;
+margin-top: 5px;
+text-align: center;
+}
+
+.precio{
+font-size: 22px;
+font-weight: bold;
+color: gold;
+text-align: center;
+margin-bottom: 5px;
+}
+
+.descripcion {
+font-size: 13px;
+color: #ccc;
+text-align: center;
+margin-bottom: 10px;
+height: 38px;
+overflow: hidden;
+}
+
+label {
+font-size: 12px;
+color: #aaa;
+margin-top: 5px;
+display: block;
+}
+
+select,
+input[type="number"] {
+width: 100%;
+padding: 6px;
+margin-top: 3px;
+margin-bottom: 8px;
+border: none;
+border-radius: 8px;
+box-sizing: border-box;
+background: #222;
+color: white;
+font-size: 14px;
+}
+
+.btn-agregar{
+width: 100%;
+padding:10px;
+background:brown;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-weight: bold;
+margin-top: 5px;
+}
+
+.btn-agregar:hover{
+background:darkred;
+}
+
+.carritoBtn{
+position:fixed;
+right:20px;
+top:80px; /* Ajustado para que no tape la barra superior fija */
+background:red;
+padding:15px;
+border-radius:50%;
+font-size:25px;
+z-index: 1000;
+width: 60px;
+height: 60px;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+@media(max-width:768px){
+
+.tarjeta{
+width:95%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Botón de Carrito -->
+<div class="carritoBtn">
+<a href="carrito.html" style="color:white;text-decoration:none;">
+🛒
+</a>
+</div>
+
+<!-- Barra de navegación conectada e idéntica a Inicio -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="navbar-brand" href="#">BERSHKA</a>
+<button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+<ul class="navbar-nav">
+<li class="nav-item">
+<a class="nav-link" href="index.html">Inicio</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="Historia.html">Historia</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="recomendaciones.html">Recomendaciones</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="contactos.html">Contacto</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<h1 class="my-4 fw-bold">RECOMENDACIONES BERSHKA</h1>
+
+<div class="contenedor-productos">
+
+<div class="tarjeta">
+<img src="img/CASTING BERSHKA – Agencia de modelos México.jpeg" alt="Vestido">
+<h3>Vestido Moderno</h3>
+<p class="descripcion">Vestido elegante de corte contemporary urbano.</p>
+<div class="precio">Q250</div>
+<label>Talla:</label>
+<select id="talla-p1">
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p1" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Vestido Moderno', 250, 'talla-p1', 'cantidad-p1')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="" alt="Moda Mujer">
+<h3>Moda Mujer Premium</h3>
+<p class="descripcion">Prenda superior exclusiva con diseño artístico.</p>
+<div class="precio">Q280</div>
+<label>Talla:</label>
+<select id="talla-p2">
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p2" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Moda Mujer Premium', 280, 'talla-p2', 'cantidad-p2')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/hombree_ Nueva Colección _ BERSHKA España (1).jpeg" alt="Hombre Nueva">
+<h3>Nueva Colección Hombre</h3>
+<p class="descripcion">Outfit versátil de temporada con corte holgado.</p>
+<div class="precio">Q420</div>
+<label>Talla:</label>
+<select id="talla-p3">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p3" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Nueva Colección Hombre', 420, 'talla-p3', 'cantidad-p3')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Colaboraciones® - Hombre.jpeg" alt="Hombre Colab">
+<h3>Colección Hombre</h3>
+<p class="descripcion">Prenda de lona de edición especial colaborativa.</p>
+<div class="precio">Q390</div>
+<label>Talla:</label>
+<select id="talla-p4">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p4" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Colección Hombre', 390, 'talla-p4', 'cantidad-p4')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Bershka Between-Season Jacket in Black.jpeg" alt="Chaqueta Black">
+<h3>Chaqueta Black Edition</h3>
+<p class="descripcion">Chaqueta clásica oscura para entretiempo casual.</p>
+<div class="precio">Q450</div>
+<label>Talla:</label>
+<select id="talla-p5">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p5" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Chaqueta Black Edition', 450, 'talla-p5', 'cantidad-p5')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/descarga (1).jpeg" alt="Moda Casual">
+<h3>Nueva Moda Casual</h3>
+<p class="descripcion">Combinación cómoda pensada para uso diario.</p>
+<div class="precio">Q180</div>
+<label>Talla:</label>
+<select id="talla-p6">
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p6" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Nueva Moda Casual', 180, 'talla-p6', 'cantidad-p6')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/descarga (2).jpeg" alt="Blusa">
+<h3>Blusa Bershka</h3>
+<p class="descripcion">Blusa ligera de textura suave y fresca.</p>
+<div class="precio">Q220</div>
+<label>Talla:</label>
+<select id="talla-p7">
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p7" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Blusa Bershka', 220, 'talla-p7', 'cantidad-p7')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/descarga (3).jpeg" alt="Outfit Moderno">
+<h3>Outfit Moderno</h3>
+<p class="descripcion">Conjunto estilizado de estética juvenil actual.</p>
+<div class="precio">Q260</div>
+<label>Talla:</label>
+<select id="talla-p8">
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p8" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Outfit Moderno', 260, 'talla-p8', 'cantidad-p8')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/ropaniño.jpeg" alt="Niño">
+<h3>Ropa Niño</h3>
+<p class="descripcion">Prenda infantil cómoda de alta resistencia.</p>
+<div class="precio">Q160</div>
+<label>Talla:</label>
+<select id="talla-p9">
+<option value="Niño XS">Niño XS</option>
+<option value="Niño S">Niño S</option>
+<option value="Niño M">Niño M</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p9" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Ropa Niño', 160, 'talla-p9', 'cantidad-p9')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/80s.jpeg" alt="80s">
+<h3>Colección Años 80</h3>
+<p class="descripcion">Estilo retro nostálgico de corte vintage.</p>
+<div class="precio">Q350</div>
+<label>Talla:</label>
+<select id="talla-p10">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p10" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Colección Años 80', 350, 'talla-p10', 'cantidad-p10')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/90s.jpeg" alt="90s">
+<h3>Colección Años 90</h3>
+<p class="descripcion">Diseño urbano inspirado en la cultura noventera.</p>
+<div class="precio">Q370</div>
+<label>Talla:</label>
+<select id="talla-p11">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p11" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Colección Años 90', 370, 'talla-p11', 'cantidad-p11')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/lentes1.jpeg" alt="Lentes Urban">
+<h3>Lentes Urban</h3>
+<p class="descripcion">Gafas de sol de diseño cuadrado moderno.</p>
+<div class="precio">Q120</div>
+<label>Talla:</label>
+<select id="talla-p12">
+<option value="Única">Talla Única</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p12" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Lentes Urban', 120, 'talla-p12', 'cantidad-p12')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/lentes2.jpeg" alt="Lentes Retro">
+<h3>Lentes Retro</h3>
+<p class="descripcion">Lentes estéticos con marco de estilo clásico.</p>
+<div class="precio">Q130</div>
+<label>Talla:</label>
+<select id="talla-p13">
+<option value="Única">Talla Única</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p13" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Lentes Retro', 130, 'talla-p13', 'cantidad-p13')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Accesorio(1).jpeg" alt="Accesorio Premium">
+<h3>Accesorio Premium</h3>
+<p class="descripcion">Complemento elegante de alta calidad.</p>
+<div class="precio">Q200</div>
+<label>Talla:</label>
+<select id="talla-p14">
+<option value="Única">Talla Única</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p14" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Accesorio Premium', 200, 'talla-p14', 'cantidad-p14')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Accesorio(2).jpeg" alt="Gorra Exclusiva">
+<h3>Gorra Exclusiva</h3>
+<p class="descripcion">Gorra urbana con visera curva ajustable.</p>
+<div class="precio">Q175</div>
+<label>Talla:</label>
+<select id="talla-p15">
+<option value="Única">Talla Única</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p15" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Gorra Exclusiva', 175, 'talla-p15', 'cantidad-p15')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Accesorio(3).jpeg"3 en 1 Carteras">
+<h3>3 en 1 Carteras</h3>
+<p class="descripcion">Set modular multifuncional de bolsos pequeños.</p>
+<div class="precio">Q255</div>
+<label>Talla:</label>
+<select id="talla-p16">
+<option value="Única">Talla Única</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p16" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('3 en 1 Carteras', 255, 'talla-p16', 'cantidad-p16')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Accesorio(4).jpeg" alt="Cartera Negra">
+<h3>Cartera Negra</h3>
+<p class="descripcion">Bolso de mano compacto y minimalista.</p>
+<div class="precio">Q140</div>
+<label>Talla:</label>
+<select id="talla-p17">
+<option value="Única">Talla Única</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p17" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Cartera Negra', 140, 'talla-p17', 'cantidad-p17')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/Bershka Pusero - black.jpeg" alt="Ropa Extranjera">
+<h3>Ropa Extranjera</h3>
+<p class="descripcion">Prenda importada de última tendencia global.</p>
+<div class="precio">Q110</div>
+<label>Talla:</label>
+<select id="talla-p18">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p18" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Ropa Extranjera', 110, 'talla-p18', 'cantidad-p18')">
+Agregar al carrito
+</button>
+</div>
+
+<div class="tarjeta">
+<img src="img/logo.jpeg" alt="Estilos Ropa">
+<h3>Estilos Ropa</h3>
+<p class="descripcion">Pack premium con variedad de estilos de marca.</p>
+<div class="precio">Q500</div>
+<label>Talla:</label>
+<select id="talla-p19">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<label>Cantidad:</label>
+<input type="number" id="cantidad-p19" value="1" min="1">
+<button class="btn-agregar" onclick="agregar('Estilos Ropa', 500, 'talla-p19', 'cantidad-p19')">
+Agregar al carrito
+</button>
+</div>
+
+</div>
+
+<script>
+
+function agregar(nombreBase, precioUnitario, idTalla, idCantidad){
+let tallaSeleccionada = document.getElementById(idTalla).value;
+let cantidadSeleccionada = parseInt(document.getElementById(idCantidad).value);
+
+if (isNaN(cantidadSeleccionada) || cantidadSeleccionada < 1) {
+alert("Por favor ingresa una cantidad válida.");
+return;
+}
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let precioTotalProducto = precioUnitario * cantidadSeleccionada;
+
+let nuevoProducto = {
+nombre: `${nombreBase} (${tallaSeleccionada}) x${cantidadSeleccionada}`,
+precio: precioTotalProducto
+};
+
+carrito.push(nuevoProducto);
+localStorage.setItem("carrito", JSON.stringify(carrito));
+
+alert(`${nombreBase} (${tallaSeleccionada}) x${cantidadSeleccionada} agregado al carrito 🛒`);
+
+// Restablece el contador a 1
+document.getElementById(idCantidad).value = 1;
+}
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
