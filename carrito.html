@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carrito - BERSHKA</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background-image:url("fondo.jpeg.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+color:white;
+}
+
+.navbar{
+background:#222;
+}
+
+.navbar-brand{
+color:white !important;
+font-weight:bold;
+font-size:28px;
+}
+
+.nav-link{
+color:white !important;
+font-weight:bold;
+margin-left:15px;
+}
+
+.nav-link:hover{
+color:#FFD700 !important;
+}
+
+.contenedor{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+padding:40px 20px;
+}
+
+.caja{
+background:rgba(0,0,0,.65);
+padding:25px;
+border-radius:20px;
+width:380px;
+box-shadow:0 0 15px rgba(0,0,0,.5);
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border:none;
+border-radius:10px;
+box-sizing:border-box;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+.metodos{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.opcion{
+background:#333;
+padding:15px;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+transition:.3s;
+}
+
+.opcion:hover{
+background:#8B4513;
+}
+
+.activo{
+background:green;
+}
+
+.producto{
+padding:10px;
+border-bottom:1px solid gray;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.total{
+font-size:35px;
+font-weight:bold;
+color:gold;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#8B4513;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5C3317;
+}
+
+/* Estilos específicos para el botón de eliminar producto */
+.btn-eliminar {
+width: auto !important;
+padding: 5px 10px !important;
+background: #b22222 !important;
+font-size: 14px !important;
+border-radius: 5px !important;
+}
+
+.btn-eliminar:hover {
+background: #8b0000 !important;
+}
+
+#elegido{
+color:#FFD700;
+font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.contenedor{
+flex-direction:column;
+align-items:center;
+}
+
+.caja{
+width:95%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">BERSHKA</a>
+
+<button class="navbar-toggler bg-light"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+
+<ul class="navbar-nav">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Inicio</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="Historia.html">Historia</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="recomendaciones.html">Recomendaciones</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="carrito.html">Carrito</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="contactos.html">Contacto</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="contenedor">
+
+<div class="caja">
+
+<h2 class="text-center">Finalizar Compra</h2>
+
+<form id="formulario">
+
+<input
+type="text"
+name="Nombre"
+placeholder="Nombre completo"
+required>
+
+<input
+type="email"
+name="Correo"
+placeholder="Correo electrónico"
+required>
+
+<input
+type="number"
+name="Telefono"
+placeholder="Teléfono"
+required>
+
+<textarea
+name="Direccion"
+placeholder="Dirección"
+required></textarea>
+
+<input
+type="hidden"
+name="MetodoPago"
+id="metodoPago">
+
+<h4 class="text-center">Método de pago</h4>
+
+<div class="metodos">
+
+<div class="opcion"
+onclick="seleccionar(this,'Tarjeta 💳')">
+💳 Tarjeta
+</div>
+
+<div class="opcion"
+onclick="seleccionar(this,'Transferencia 🏦')">
+🏦 Transferencia
+</div>
+
+<div class="opcion"
+onclick="seleccionar(this,'Contra entrega 💵')">
+💵 Contra entrega
+</div>
+
+<div class="opcion"
+onclick="seleccionar(this,'Pago móvil 📱')">
+📱 Pago móvil
+</div>
+
+</div>
+
+<br>
+
+<p id="elegido" class="text-center">
+No has elegido un método de pago
+</p>
+
+<button type="submit">
+Confirmar Pedido 🛍️
+</button>
+
+</form>
+
+</div>
+
+<div class="caja">
+
+<h2 class="text-center">Resumen del Pedido</h2>
+
+<div id="lista">
+Tu carrito está vacío 🛒
+</div>
+
+<hr>
+
+<h3>Total</h3>
+
+<div class="total">
+Q <span id="total">0</span>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let carrito =
+JSON.parse(localStorage.getItem("carrito")) || [];
+
+let metodo = "No elegido";
+
+mostrar();
+
+function mostrar(){
+
+let lista=document.getElementById("lista");
+let total=0;
+
+lista.innerHTML="";
+
+if(carrito.length===0){
+
+lista.innerHTML="Tu carrito está vacío 🛒";
+document.getElementById("total").innerHTML=0;
+return;
+
+}
+
+// Añadimos el parámetro index para saber qué producto borrar
+carrito.forEach((p, index)=>{
+
+total+=p.precio;
+
+lista.innerHTML+=`
+
+<div class="producto">
+
+<div>
+<h5 class="m-0">${p.nombre}</h5>
+<p class="m-0 text-muted">Q ${p.precio}</p>
+</div>
+
+<button class="btn-eliminar" onclick="eliminarProducto(${index})">
+Eliminar ❌
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total").innerHTML=total;
+
+}
+
+// Nueva función para remover un producto específico del carrito
+function eliminarProducto(index) {
+carrito.splice(index, 1); // Quita el elemento en esa posición
+localStorage.setItem("carrito", JSON.stringify(carrito)); // Guarda la lista actualizada
+mostrar(); // Vuelve a renderizar la lista y el total
+}
+
+function seleccionar(elemento,tipo){
+
+document.querySelectorAll(".opcion").forEach(x=>{
+
+x.classList.remove("activo");
+
+});
+
+elemento.classList.add("activo");
+
+metodo=tipo;
+
+document.getElementById("elegido").innerHTML=
+"Elegiste: "+tipo;
+
+document.getElementById("metodoPago").value=tipo;
+
+}
+
+document.getElementById("formulario").addEventListener("submit",async function(event){
+
+event.preventDefault();
+
+if(metodo==="No elegido"){
+
+alert("Selecciona un método de pago.");
+
+return;
+
+}
+
+let formulario=document.getElementById("formulario");
+let datos=new FormData(formulario);
+
+try{
+
+await fetch("https://formspree.io/f/mgorakqr",{
+
+method:"POST",
+
+body:datos,
+
+headers:{
+'Accept':'application/json'
+}
+
+});
+
+alert("✅ Pedido enviado correctamente.\n\nMétodo de pago: "+metodo);
+
+localStorage.removeItem("carrito");
+
+carrito=[];
+
+formulario.reset();
+
+mostrar();
+
+document.getElementById("elegido").innerHTML=
+"No has elegido un método de pago.";
+
+document.querySelectorAll(".opcion").forEach(x=>{
+x.classList.remove("activo");
+});
+
+metodo="No elegido";
+
+}catch{
+
+alert("❌ Error al enviar el pedido.");
+
+}
+
+});
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
